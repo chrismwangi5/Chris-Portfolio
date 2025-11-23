@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Christopher Mwangi — Web Developer</title>
+
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="" crossorigin="anonymous">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --muted:#f5f5f5;
+      --accent:#f39c12; /* orange */
+      --text:#0f1724;
+      --card-shadow: 0 6px 18px rgba(10,10,10,0.08);
+      --radius: 12px;
+      --max-width:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* container */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* header */
+    header{
+      position:sticky;top:0;left:0;z-index:40;
+      background:transparent;backdrop-filter: blur(6px);
+      transition:all .25s ease;
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand h1{font-size:1rem;margin:0;font-weight:700}
+    nav{display:flex;gap:18px}
+    nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:0.95rem}
+    nav a:hover{color:var(--accent)}
+
+    /* mobile */
+    .menu-toggle{display:none;border:none;background:transparent;font-size:1.1rem}
+    @media (max-width:880px){
+      nav{display:none}
+      .menu-toggle{display:block}
+      .mobile-nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);box-shadow:var(--card-shadow);padding:12px;border-radius:8px;margin:8px}
+      .mobile-nav a{display:block;padding:10px 6px}
+      .mobile-nav.show{display:block}
+    }
+
+    /* hero */
+    .hero{
+      min-height:78vh;display:flex;align-items:center;padding:60px 0;position:relative;background:#0b0b0b;color:#fff;border-radius:0 0 28px 28px;overflow:hidden
+    }
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.35),rgba(0,0,0,0.45));pointer-events:none}
+    .hero-inner{display:flex;gap:40px;align-items:center;width:100%;}
+    .hero-content{max-width:680px}
+    .hero h2{font-size:2.1rem;margin:0 0 10px;font-weight:700}
+    .hero p.lead{color:var(--accent);font-weight:700;margin:0 0 12px}
+    .hero p.desc{color:#ffff;margin-bottom:18px}
+    .hero .cta{display:flex;gap:12px}
+    .btn{display:inline-block;padding:10px 18px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff}
+
+    .hero-visual{flex:1;min-height:220px;display:flex;align-items:center;justify-content:center}
+    .hero-visual img{max-width:100%;border-radius:12px;box-shadow:var(--card-shadow)}
+
+    /* sections */
+    section{padding:48px 0}
+    h2.section-title{font-size:1.5rem;margin:0 0 18px;display:inline-block;border-bottom:3px solid var(--accent);padding-bottom:8px}
+
+    /* about */
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:28px}
+    .card{background:var(--muted);padding:20px;border-radius:var(--radius);box-shadow:var(--card-shadow)}
+
+    /* skills list */
+    .skills li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+    progress{width:220px;height:12px;border-radius:99px;appearance:none}
+    progress::-webkit-progress-bar{background:#eaeaea;border-radius:99px}
+    progress::-webkit-progress-value{background:var(--accent);border-radius:99px}
+
+    /* services */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .service{background:var(--muted);padding:18px;border-radius:12px;text-align:center;transition:transform .18s ease,box-shadow .18s ease}
+    .service img{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+    .service:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+
+    /* testimonial */
+    .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .testimonial{background:var(--muted);padding:16px;border-radius:12px}
+    .testimonial img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:8px}
+
+    /* contacts & footer */
+    .contacts-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    footer{background:#070707;color:#fff;padding:34px 0;border-top:4px solid rgba(255,255,255,0.02)}
+    .footer-inner{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+    .footer-inner > div{flex:1;min-width:200px}
+    .fcr{text-align:center;width:100%;margin-top:18px;color:#a9a9a9;font-size:14px}
+
+    /* utility */
+    .muted{color:#6b7280}
+
+    /* small screens */
+    @media (max-width:880px){
+      .about-grid{grid-template-columns:1fr}
+      .contacts-grid{grid-template-columns:1fr}
+      .hero{padding:36px 0}
+      .hero h2{font-size:1.5rem}
+    }
+  </style>
+</head>
+<body>
+
+  <header aria-label="Main header">
+    <div class="wrap header-inner">
+      <div class="brand">
+       <div class="logo">CN</div>
+        <h1>Christopher Mwangi</h1>
+      </div>
+          <nav aria-label="Primary navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#testimonial">Testimonial</a>
+          <a href="#contacts">Contacts</a>
+
+      <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav"><i class="fa fa-bars"></i></button>
+    </div>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="hero" style="background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=60');background-size:cover;background-position:center">
+      <div class="wrap hero-inner">
+        <div class="hero-content">
+          <h2>Hi, I’m <span style="color:var(--accent)">Christopher Mwangi</span></h2>
+          <p class="lead">Professional web developer • Front-end & UI/UX</p>
+          <p class="desc">I build fast, accessible, and maintainable web interfaces with a focus on performance and user experience. I work with HTML, CSS, JavaScript, and modern frameworks to turn ideas into polished products.</p>
+
+          <div class="cta">
+            <a class="btn primary" href="#services">Explore</a>
+            <a class="btn ghost" href="#contacts">Let’s talk</a>
+          </div>
+
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <img src="https://via.placeholder.com/520x320" alt="project preview">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid" style="margin-top:18px">
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0">Bio</h3>
+            <p class="muted">I’m a web developer who builds clean, accessible, and responsive user interfaces. I enjoy turning ideas into working products by writing maintainable HTML, CSS and JavaScript. I focus on performance, usability and pragmatic problem solving across the front-end stack.</p>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card">
+            <h3 style="margin-top:0">Mission</h3>
+            <p class="muted">Deliver simple, elegant web experiences that help people accomplish tasks quickly. Continuously learn and adopt best practices while building accessible and high-quality products.</p>
+          </div>
+
+          <div style="height:18px"></div>
+
+          <div class="card">
+            <h3 style="margin-top:0">Skills</h3>
+            <ul class="skills" style="padding:0;list-style:none;margin:0">
+              <li><span>HTML</span><progress value="95" max="100"></progress><span>95%</span></li>
+              <li><span>CSS</span><progress value="90" max="100"></progress><span>90%</span></li>
+              <li><span>JavaScript</span><progress value="85" max="100"></progress><span>85%</span></li>
+              <li><span>React</span><progress value="75" max="100"></progress><span>75%</span></li>
+              <li><span>Node.js</span><progress value="70" max="100"></progress><span>70%</span></li>
+              <li><span>Git</span><progress value="80" max="100"></progress><span>80%</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3 style="margin-top:0">Contact</h3>
+            <p class="muted">Email: <a href="mailto:chrismwangi558@gmail.com">chrismwangi558@gmail.com</a><br>Phone: <a href="tel:+254790667943">+254 790 667 943</a></p>
+
+            <div style="height:12px"></div>
+
+            <h4 style="margin:8px 0">Quick Links</h4>
+            <p class="muted" style="margin:0">LinkedIn: <a href="https://www.linkedin.com/in/christopher-mwangi-b94bbb373" target="_blank" rel="noopener">christopher-mwangi</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="wrap">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid" style="margin-top:18px">
+        <div class="service">
+          <img src="images/webd.jpeg" alt="web development">
+          <h3>Web Development</h3>
+          <p class="muted">Modern, fast and fully responsive websites built with clean code.</p>
+        </div>
+
+        <div class="service">
+          <img src="images/UI support.jpeg" alt="UI/UX">
+          <h3>UI/UX Design</h3>
+          <p class="muted">Beautiful and intuitive user interfaces for websites and apps.</p>
+        </div>
+
+        <div class="service">
+          <img src="images/it support.jpeg" alt="IT support">
+          <h3>IT Support</h3>
+          <p class="muted">Technical troubleshooting, installations, and system setup.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section id="testimonial" class="wrap">
+      <h2 class="section-title">Testimonial</h2>
+      <div class="test-grid" style="margin-top:18px">
+        <div class="testimonial">
+          <img src="images/Gemini_Generated_Image_4ink0a4ink0a4ink.png" alt="client">
+          <p class="muted">"Christopher is an exceptional web developer. His attention to detail and commitment to quality is unmatched."</p>
+          <strong>- Sarah L.</strong>
+        </div>
+
+        <div class="testimonial">
+          <img src="images/Gemini_Generated_Image_akjvjtakjvjtakjv.png" alt="client">
+          <p class="muted">"Working with Christopher was a pleasure. He understood our vision and brought it to life with a beautiful design."</p>
+          <strong>- Emily R.</strong>
+        </div>
+
+        <div class="testimonial">
+          <img src="images/Gemini_Generated_Image_qm5v2qm5v2qm5v2q.png" alt="client">
+          <p class="muted">"Christopher provided excellent IT support...quick to respond, knowledgeable, and efficient."</p>
+          <strong>- Mark D.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts" class="wrap">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contacts-grid" style="margin-top:18px">
+        <div class="card">
+          <h3 style="margin-top:0">Let's work together</h3>
+          <p class="muted">If you have a project, question, or want to say hello — reach out. I typically respond within 24–48 hours.</p>
+          <p style="margin-top:12px"><a class="btn primary" href="mailto:chrismwangi558@gmail.com">Email me</a></p>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin-top:0">Contact info</h3>
+          <ul style="padding-left:18px;margin:0" class="muted">
+            <li>Email: chrismwangi558@gmail.com</li>
+            <li>Phone: +254 790 667 943</li>
+            <li>LinkedIn: christopher-mwangi</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <h4 style="color:var(--accent);margin-top:0">Quick Links</h4>
+        <nav aria-label="Footer nav">
+          <a href="#home">Home</a> • <a href="#about">About</a> • <a href="#services">Services</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4 style="color:var(--accent);margin-top:0">Follow</h4>
+        <p style="margin:0"><a href="#" style="color:inherit;text-decoration:none"> <i class="fa fa-linkedin"></i> LinkedIn</a></p>
+      </div>
+
+      <div>
+        <h4 style="color:var(--accent);margin-top:0">Services</h4>
+        <p class="muted">Web Development • UI/UX Design • IT Support</p>
+      </div>
+
+      <div class="fcr">&copy; 2025 Christopher Mwangi. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Utilities ======
+    const $ = (s, ctx=document) => ctx.querySelector(s);
+    const $$ = (s, ctx=document) => Array.from(ctx.querySelectorAll(s));
+
+    // Smooth scroll for internal links
+    $$('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const id = href.slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+          // collapse mobile nav if open
+          hideMobileNav();
+        }
+      });
+    });
+
+    // Mobile nav toggle
+    const toggle = $('.menu-toggle');
+    const mobileNav = $('#mobile-nav');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.classList.toggle('show');
+      mobileNav.setAttribute('aria-hidden', String(expanded));
+    });
+    function hideMobileNav(){
+      mobileNav.classList.remove('show');
+      mobileNav.setAttribute('aria-hidden','true');
+      toggle.setAttribute('aria-expanded','false');
+    }
+
+    // Header style on scroll (throttled)
+    let last = 0;
+    window.addEventListener('scroll', ()=>{
+      const now = Date.now();
+      if (now - last < 50) return; // throttle
+      last = now;
+      const header = document.querySelector('header');
+      if (window.scrollY > 10) {
+        header.style.background = 'rgba(255,255,255,0.92)';
+        header.style.boxShadow = '0 6px 20px rgba(12,12,12,0.08)';
+      } else {
+        header.style.background = 'transparent';
+        header.style.boxShadow = 'none';
+      }
+    });
+
+    // small interactive touches
+    $$('.service').forEach(s => {
+      s.addEventListener('mouseenter', ()=> s.style.transform='translateY(-6px)');
+      s.addEventListener('mouseleave', ()=> s.style.transform='translateY(0)');
+    });
+
+    // skills progress animation on enter
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          $$('.skills progress').forEach(p => {
+            p.style.transition = 'width 800ms ease';
+            // progress element uses value attribute so leave it; visual handled by browser
+          });
+        }
+      });
+    }, {threshold:0.2});
+    const skillsSection = document.querySelector('.skills');
+    if (skillsSection) observer.observe(skillsSection);
+
+    // accessibility: allow Esc to close mobile nav
+    document.addEventListener('keydown', e=>{
+      if (e.key === 'Escape') hideMobileNav();
+    });
+
+    // Add subtle animation delay to hero elements
+    window.addEventListener('load', ()=>{
+      $$('.hero-content > *').forEach((el,i)=> el.style.animation = `fadeInUp .6s ease ${i*0.08}s both`);
+    });
+
+    // small fade-in keyframes (via JS injected to avoid extra CSS blocks)
+    const style = document.createElement('style');
+    style.textContent = `@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
